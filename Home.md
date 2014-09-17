@@ -1,1 +1,1 @@
-Welcome to the goquery wiki!
+* [Tips and tricks](https://github.com/PuerkitoBio/goquery/wiki/Tips-and-tricks)
