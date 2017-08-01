@@ -37,6 +37,36 @@ Thanks to github user @YuheiNakasaka.
 
 Actually, the official go.text repository covers this use case too, see its [godoc page][text] for the details.
 
+I've used the following to guess a pages charset (if charset is unknown) using [x/text/encoding][text]:
+
+```
+func detectContentCharset(body io.Reader) string {
+        r := bufio.NewReader(body)
+        if data, err := r.Peek(1024); err == nil {
+                if _, name, ok := charset.DetermineEncoding(data, ""); ok {
+                        return name
+                }
+        }
+        return "utf-8"
+}
+
+// DecodeHTMLBody returns an decoding reader of the html Body for the specified `charset`
+// If `charset` is empty, DecodeHTMLBody tries to guess the encoding from the content
+func DecodeHTMLBody(body io.Reader, charset string) (io.Reader, error) {
+        if charset == "" {
+                charset = detectContentCharset(body)
+        }
+        e, err := htmlindex.Get(charset)
+        if err != nil {
+                return nil, err
+        }
+        if name, _ := htmlindex.Name(e); name != "utf-8" {
+                body = e.NewDecoder().Reader(body)
+        }
+        return body, nil
+}
+```
+
 
 ## Handle Javascript-based Pages
 
