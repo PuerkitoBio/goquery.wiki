@@ -37,7 +37,7 @@ Thanks to github user @YuheiNakasaka.
 
 Actually, the official go.text repository covers this use case too, see its [godoc page][text] for the details.
 
-I've used the following to guess a pages charset (if charset is unknown) using [x/text/encoding][text]:
+User @jayme-github used the following to guess a pages charset (if charset is unknown) using [x/text/encoding][text]:
 
 ```
 func detectContentCharset(body io.Reader) string {
