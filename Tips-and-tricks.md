@@ -10,7 +10,7 @@ $ go get -u github.com/djimenez/iconv-go
 
 and then:
 
-```
+```golang
 // Load the URL
 res, err := http.Get(url)
 if err != nil {
@@ -39,7 +39,7 @@ Actually, the official go.text repository covers this use case too, see its [god
 
 User @jayme-github used the following to guess a pages charset (if charset is unknown) using [x/text/encoding][text] and [x/net/html/charset][charset]:
 
-```
+```golang
 func detectContentCharset(body io.Reader) string {
         r := bufio.NewReader(body)
         if data, err := r.Peek(1024); err == nil {
@@ -81,7 +81,7 @@ You can find a code example using `otto` [in this gist][exotto]. Thanks to githu
 
 If all you need is a normal `for` loop over all nodes in the current selection, where `Map/Each`-style iteration is not necessary, you can use the following:
 
-```
+```golang
 sel := Doc().Find(".selector")
 for i := range sel.Nodes {
 	single := sel.Eq(i)
