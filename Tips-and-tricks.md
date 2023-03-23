@@ -67,6 +67,39 @@ func DecodeHTMLBody(body io.Reader, charset string) (io.Reader, error) {
 }
 ```
 
+Also, `charset.NewReader` could be handy:
+
+```go
+import (
+	"github.com/PuerkitoBio/goquery"
+	"golang.org/x/net/html/charset"
+	"net/http"
+)
+
+func main() {
+	resp, err := http.Get("https://example.com")
+	if err != nil {
+		// handle error
+	}
+	defer resp.Body.Close()
+
+	ct        := resp.Header.Get("Content-Type")
+	bodyReader, err := charset.NewReader(resp.Body, ct)
+	if err != nil {
+		// handle error
+	}
+
+	// bodyReader converts the content of resp.Body to UTF-8 if in need
+	doc, err := goquery.NewDocumentFromReader(bodyReader)
+	if err != nil {
+		// handle error
+	}
+
+	// use the doc as usual
+}
+```
+
+Contributed by Github user @nanmu42
 
 ## Handle Javascript-based Pages
 
